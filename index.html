@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Lessons | Cedric Singa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaec;color:#18394c;font:18px/1.4 ui-rounded,"Trebuchet MS",system-ui}
+main{width:min(880px,94%);margin:20px auto}header,nav,footer,.line,#answers{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{font-size:22px;font-weight:900}button{border:2px solid #c0d3cd;background:white;color:inherit;border-radius:18px;min-height:48px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+button:focus-visible{outline:4px solid #ac52ac;outline-offset:3px}button:hover:enabled{border-color:#16847b}button:disabled{cursor:default}
+#motion{font-size:14px;background:transparent;border:0;text-decoration:underline}nav{margin:12px auto}nav button{flex:1 1 104px;font-size:16px}
+[aria-pressed=true],#next{background:#174555;color:white;border-color:#174555}
+#scene{position:relative;background:#bdeaf7;border-radius:28px;overflow:hidden}svg{display:block;width:100%}
+#cue{position:absolute;top:14%;left:50%;transform:translateX(-50%);text-align:center;font-size:clamp(22px,5.8vw,52px);font-weight:900;background:#fffef7;box-shadow:0 5px #7197ab36;border-radius:24px;white-space:nowrap;padding:4px 22px}
+section{background:white;border:2px solid #e9e4d3;border-radius:28px;margin-top:14px;padding:clamp(14px,3vw,26px)}h1{font-size:clamp(22px,4vw,30px);margin:0}p{margin:8px 0 20px}
+#count{font-size:15px;color:#38657a}#answers button{flex:1 1 130px;min-height:60px;box-shadow:0 3px #c0d3cd}#answers .right{background:#baf3c5;border-color:#1d895b}#answers .retry{background:#fff0c7}footer{margin-top:22px;min-height:52px}#next:disabled{background:#d7e3e6;color:#496977;border-color:#d7e3e6}
+#feedback{font-weight:700;color:#146857}
+#cloud{animation:drift 14s ease-in-out infinite alternate}#sun{animation:bob 3s ease-in-out infinite alternate}
+#bus{animation:ride 12s linear infinite}#bag,#signal{display:none}
+[data-mode=bag] #bag,[data-mode=street] #signal{display:block}
+[data-mode=bag] #bus,[data-mode=street] #bus,[data-mode=sun] #bus{display:none}
+#scene[data-mode=letters] + section #answers button{font-size:26px}
+#bag{animation:bob 1.5s ease-in-out infinite alternate}
+@keyframes ride{from{transform:translateX(-250px)}to{transform:translateX(915px)}}
+@keyframes drift{to{transform:translateX(66px)}}@keyframes bob{to{transform:translateY(-9px)}}
+body.paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#bus{transform:translateX(315px)}#motion{display:none}}
+@media(max-width:540px){#answers button{font-size:15px;flex:1 1 85px;padding:8px}nav button{flex-basis:42%;padding:7px}#feedback{font-size:15px}}
+</style></head>
+<body><main><header>Little Lessons<button id="motion">Pause motion</button></header>
+<nav id="topics" aria-label="Choose a lesson"></nav>
+<div id="scene" data-mode="letters">
+<svg viewBox="0 0 900 320" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9ddff7"/><stop offset="1" stop-color="#f5ffe9"/></linearGradient>
+<g id="tree"><path stroke="#744c34" stroke-width="11" d="M0 0V-50"/><ellipse fill="#288776" cy="-63" rx="34" ry="48"/><ellipse fill="#4db689" cy="-69" cx="-9" rx="21" ry="34"/></g>
+<g id="wheel"><circle r="23" fill="#223742"/><circle r="12" fill="#e2f0e8"/><circle r="5" fill="#527180"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H900V320H0Z"/>
+<g id="sun"><circle cx="100" cy="80" r="47" fill="#ffcf53"/><circle fill="#513b36" cx="87" cy="76" r="4"/><circle fill="#513b36" cx="113" cy="76" r="4"/><path d="M89 89Q100 102 111 89" fill="none" stroke="#633b38" stroke-width="4" stroke-linecap="round"/></g>
+<g id="cloud" fill="white"><rect x="646" y="57" width="145" height="33" rx="17"/><circle cx="689" cy="55" r="23"/><circle cx="733" cy="53" r="36"/></g>
+<path d="M0 190Q170 74 380 183T900 138V290H0" fill="#70c59b"/>
+<path d="M0 186Q230 235 492 160T900 185V290H0" fill="#a0d87a"/>
+<use href="#tree" x="148" y="229"/><use href="#tree" x="222" y="236"/>
+<path d="M616 227V143H789V227" fill="#ffe7a8"/><path d="M591 152L699 99 811 152Z" fill="#e46953"/>
+<path d="M686 227V179H720V227" fill="#338392"/><path d="M641 171h23v23h-23zm107 0h23v23h-23z" fill="#79cce6"/>
+<use href="#tree" x="837" y="237"/>
+<path d="M0 239H900V320H0Z" fill="#47626f"/><path stroke="#fff1bf" stroke-width="6" stroke-dasharray="58 38" d="M0 299H900"/>
+<g id="bus"><path d="M14 161Q14 149 28 149H172Q190 149 194 169L204 206H229Q240 206 240 220V257H14Z" fill="#ffc441" stroke="#a96b20" stroke-width="3"/>
+<path d="M28 166h33v36H28zm43 0h33v36H71zm43 0h33v36h-33zm43 0h25l11 36h-36z" fill="#233f52"/>
+<path d="M16 218H204M16 230H204" stroke="#263a47" stroke-width="5"/><circle cx="227" cy="223" r="8" fill="#fffccf"/>
+<use href="#wheel" x="53" y="256"/><use href="#wheel" x="195" y="256"/></g>
+<g id="bag"><rect x="421" y="149" width="58" height="55" rx="19" fill="none" stroke="#963d3c" stroke-width="13"/><rect x="385" y="166" width="130" height="116" rx="26" fill="#ef7654"/><rect x="400" y="216" width="100" height="53" rx="13" fill="#ae4645"/><path d="M408 229H491" stroke="#ffd652" stroke-width="5"/></g>
+<g id="signal"><path d="M450 219V279" stroke="#314954" stroke-width="15"/><path fill="#d34139" stroke="white" stroke-width="6" d="M424 131H476L511 166V211L476 246H424L389 211V166Z"/><text x="450" y="200" fill="white" text-anchor="middle" font-size="32" font-weight="bold">STOP</text></g>
+</svg><div id="cue"></div></div>
+<section><div class="line"><h1 id="title"></h1><span id="count"></span></div>
+<p id="question"></p><div id="answers"></div>
+<footer><span id="feedback" role="status"></span><button id="next" disabled>Next</button></footer></section>
+</main><script src="lessons.js"></script></body></html>
